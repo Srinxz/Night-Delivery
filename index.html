@@ -84,3 +84,8 @@ function upd(dt){
   if(carry&&Math.hypot(x-d.x,y-d.y)<18&&k.e){d.prog+=dt/L.hold;if(d.prog>=1){d.done=true;score+=200;flash('Delivered +200');}}else d.prog=Math.max(0,d.prog-dt*2);}
  if(doors.every(d=>d.done))return end(true);
  if(t<=0){t=0;end(false,'time');}
+}
+function txt(s,px,py,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#e9edf7';ctx.fillText(s,px,py);}
+function cone(g){const n=18,pts=[[g.x,g.y]];for(let i=0;i<=n;i++){const a=g.ang-.45+.9*i/n;let d=0;while(d<g.r&&!inW(g.x+Math.cos(a)*d,g.y+Math.sin(a)*d))d+=5;pts.push([g.x+Math.cos(a)*d,g.y+Math.sin(a)*d]);}
+ ctx.fillStyle=seen?'rgba(255,80,60,.30)':'rgba(255,200,90,.24)';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
+function draw(){
