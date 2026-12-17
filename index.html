@@ -65,3 +65,7 @@ function upd(dt){
  if(st!=='play')return;
  clock+=dt;t-=dt;if(msgT>0)msgT-=dt;
  const L=LV[lv],sn=k.Shift,sp=sn?70:125;
+ let dx=((k.ArrowRight||k.d)?1:0)-((k.ArrowLeft||k.a)?1:0),dy=((k.ArrowDown||k.s)?1:0)-((k.ArrowUp||k.w)?1:0);
+ if(dx&&dy){dx*=.7071;dy*=.7071;}
+ x+=dx*sp*dt;y+=dy*sp*dt;moved+=Math.abs(dx)+Math.abs(dy);
+ x=Math.max(R,Math.min(W-R,x));y=Math.max(R,Math.min(H-R,y));
