@@ -79,3 +79,8 @@ function upd(dt){
  for(const l of lights)if(Math.hypot(x-l.x,y-l.y)<l.r+R*.5)seen=true;
  alert+=seen?dt*(sn?.7:1.1):-dt*.6;alert=Math.max(0,Math.min(1,alert));maxA=Math.max(maxA,alert);
  if(alert>=1)return end(false,'caught');
+ if(!carry&&L.pick&&Math.hypot(x-L.pick[0],y-L.pick[1])<24){carry=true;flash('Package picked up. Find the lit door.');}
+ for(const d of doors){if(d.done)continue;
+  if(carry&&Math.hypot(x-d.x,y-d.y)<18&&k.e){d.prog+=dt/L.hold;if(d.prog>=1){d.done=true;score+=200;flash('Delivered +200');}}else d.prog=Math.max(0,d.prog-dt*2);}
+ if(doors.every(d=>d.done))return end(true);
+ if(t<=0){t=0;end(false,'time');}
