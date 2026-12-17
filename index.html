@@ -106,3 +106,10 @@ function draw(){
  txt('Score '+score,350,20,19);
  txt('Time '+Math.ceil(t),450,20,19,'left',t<10?'#ff6a55':'#e9edf7');
  txt('Alert',530,20,19);ctx.fillStyle='#000';ctx.fillRect(580,8,160,12);ctx.fillStyle=alert>.6?'#ff5a40':'#ffb23f';ctx.fillRect(580,8,160*alert,12);
+ let h='';
+ if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(moved<30)h='Move with the arrow keys or WASD';else if(!carry)h='Step 1: walk to the blue van for the package';else if(maxA===0)h='Step 2: reach the glowing door, then hold E. Stay out of the cones';else h='Hold E on the glowing door until the bar fills';}
+  else if(moved<30)h='Both doors are active. Deliver in any order. Hold E at each one';}
+ if(h){ctx.fillStyle='rgba(8,11,20,.85)';ctx.fillRect(100,H-34,600,28);txt(h,W/2,H-14,19,'center');}
+}
+let last=performance.now();
+function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;upd(dt);draw();requestAnimationFrame(loop);}
