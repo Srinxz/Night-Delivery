@@ -38,3 +38,7 @@ const P=Math.PI;
 const LV=[
 {name:'Quiet street',time:75,hold:.5,pick:[40,470],carry:false,start:[400,470],doors:[[710,150]],
  guards:[{t:'s',x:240,y:165,base:0,amp:.9,ph:0},{t:'s',x:590,y:195,base:P,amp:.9,ph:1.5}],lights:[]},
+{name:'Two doors',time:90,hold:1.2,pick:null,carry:true,start:[400,470],doors:[[175,168],[710,150]],
+ guards:[{t:'p',a:[60,190],b:[440,190],sp:50},{t:'p',a:[780,365],b:[330,365],sp:50},{t:'s',x:590,y:195,base:P,amp:.9,ph:1.5}],
+ lights:[{x:450,y0:90,y1:440,sp:55,r:36}]}];
+let lv=0,st='title',k={},x,y,t,carry,doors,guards,lights,alert,maxA,score=0,base=0,msg='',msgT=0,clock=0,hs=0,seen=false,moved=0;
