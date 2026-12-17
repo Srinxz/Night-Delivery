@@ -73,3 +73,9 @@ function upd(dt){
  for(const g of guards){if(g.t==='s')g.ang=g.base+g.amp*Math.sin(clock*.8+g.ph);
   else{const tx=g.dir>0?g.b[0]:g.a[0],ty=g.dir>0?g.b[1]:g.a[1],d=Math.hypot(tx-g.x,ty-g.y);g.ang=Math.atan2(ty-g.y,tx-g.x);
    if(d<2)g.dir*=-1;else{g.x+=(tx-g.x)/d*g.sp*dt;g.y+=(ty-g.y)/d*g.sp*dt;}}}
+ for(const l of lights){l.y+=l.dir*l.sp*dt;if(l.y>l.y1){l.y=l.y1;l.dir=-1;}if(l.y<l.y0){l.y=l.y0;l.dir=1;}}
+ seen=false;
+ for(const g of guards){const ex=x-g.x,ey=y-g.y,d=Math.hypot(ex,ey);if(d<g.r&&Math.abs(wrap(Math.atan2(ey,ex)-g.ang))<.45&&los(g.x,g.y,x,y))seen=true;}
+ for(const l of lights)if(Math.hypot(x-l.x,y-l.y)<l.r+R*.5)seen=true;
+ alert+=seen?dt*(sn?.7:1.1):-dt*.6;alert=Math.max(0,Math.min(1,alert));maxA=Math.max(maxA,alert);
+ if(alert>=1)return end(false,'caught');
