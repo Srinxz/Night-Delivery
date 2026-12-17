@@ -69,3 +69,7 @@ function upd(dt){
  if(dx&&dy){dx*=.7071;dy*=.7071;}
  x+=dx*sp*dt;y+=dy*sp*dt;moved+=Math.abs(dx)+Math.abs(dy);
  x=Math.max(R,Math.min(W-R,x));y=Math.max(R,Math.min(H-R,y));
+ for(const r of WL){const cx=Math.max(r.x,Math.min(x,r.x+r.w)),cy=Math.max(r.y,Math.min(y,r.y+r.h)),ex=x-cx,ey=y-cy,d=Math.hypot(ex,ey);if(d<R&&d>0){x+=ex/d*(R-d);y+=ey/d*(R-d);}}
+ for(const g of guards){if(g.t==='s')g.ang=g.base+g.amp*Math.sin(clock*.8+g.ph);
+  else{const tx=g.dir>0?g.b[0]:g.a[0],ty=g.dir>0?g.b[1]:g.a[1],d=Math.hypot(tx-g.x,ty-g.y);g.ang=Math.atan2(ty-g.y,tx-g.x);
+   if(d<2)g.dir*=-1;else{g.x+=(tx-g.x)/d*g.sp*dt;g.y+=(ty-g.y)/d*g.sp*dt;}}}
