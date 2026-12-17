@@ -113,3 +113,8 @@ function draw(){
 }
 let last=performance.now();
 function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;upd(dt);draw();requestAnimationFrame(loop);}
+begin(0);st='title';document.getElementById('ov').style.display='flex';
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
