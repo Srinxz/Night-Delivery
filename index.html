@@ -89,3 +89,8 @@ function txt(s,px,py,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial
 function cone(g){const n=18,pts=[[g.x,g.y]];for(let i=0;i<=n;i++){const a=g.ang-.45+.9*i/n;let d=0;while(d<g.r&&!inW(g.x+Math.cos(a)*d,g.y+Math.sin(a)*d))d+=5;pts.push([g.x+Math.cos(a)*d,g.y+Math.sin(a)*d]);}
  ctx.fillStyle=seen?'rgba(255,80,60,.30)':'rgba(255,200,90,.24)';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
 function draw(){
+ const L=LV[lv];ctx.clearRect(0,0,W,H);ctx.fillStyle='#141c2e';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#19233a';[[0,150,W,80],[0,330,W,70],[0,450,W,50],[240,0,60,H],[0,0,W,40]].forEach(r=>ctx.fillRect(r[0],r[1],r[2],r[3]));
+ WALLS.forEach((b,i)=>{ctx.fillStyle=i===1?'#1f4a3a':'#2c3858';ctx.fillRect(b[0],b[1],b[2],b[3]);if(i!==1){ctx.fillStyle='rgba(255,200,90,.55)';for(let wx=b[0]+10;wx<b[0]+b[2]-10;wx+=26)ctx.fillRect(wx,b[1]+10,8,8);}});
+ if(L.pick&&!carry){ctx.fillStyle='#5aa9ff';ctx.fillRect(L.pick[0]-18,L.pick[1]-10,36,20);ctx.fillStyle='#14305a';ctx.fillRect(L.pick[0]+6,L.pick[1]-7,9,14);txt('Van',L.pick[0],L.pick[1]-16,16,'center','#9fd0ff');}
+ doors.forEach(d=>{const pu=2*Math.sin(clock*5);ctx.beginPath();ctx.arc(d.x,d.y,16+(d.done?0:pu),0,7);ctx.fillStyle=d.done?'rgba(90,220,130,.8)':'rgba(255,178,63,.7)';ctx.fill();
