@@ -42,3 +42,7 @@ const LV=[
  guards:[{t:'p',a:[60,190],b:[440,190],sp:50},{t:'p',a:[780,365],b:[330,365],sp:50},{t:'s',x:590,y:195,base:P,amp:.9,ph:1.5}],
  lights:[{x:450,y0:90,y1:440,sp:55,r:36}]}];
 let lv=0,st='title',k={},x,y,t,carry,doors,guards,lights,alert,maxA,score=0,base=0,msg='',msgT=0,clock=0,hs=0,seen=false,moved=0;
+function begin(i){lv=i;const L=LV[i];[x,y]=L.start;t=L.time;carry=L.carry;alert=0;maxA=0;score=base;moved=0;seen=false;
+ doors=L.doors.map(d=>({x:d[0],y:d[1],prog:0,done:false}));
+ guards=L.guards.map(g=>g.t==='s'?{...g,ang:g.base,r:130}:{...g,x:g.a[0],y:g.a[1],dir:1,ang:0,r:115});
+ lights=L.lights.map(l=>({...l,y:l.y0,dir:1}));st='play';document.getElementById('ov').style.display='none';}
