@@ -34,3 +34,7 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 <script>
 const W=800,H=500,R=9,cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const WALLS=[[110,60,130,90],[300,80,90,60],[480,40,110,100],[660,40,100,90],[110,230,110,100],[290,260,130,70],[500,250,90,120],[660,260,90,70],[160,400,130,50],[380,400,120,50],[580,400,150,50]];
+const P=Math.PI;
+const LV=[
+{name:'Quiet street',time:75,hold:.5,pick:[40,470],carry:false,start:[400,470],doors:[[710,150]],
+ guards:[{t:'s',x:240,y:165,base:0,amp:.9,ph:0},{t:'s',x:590,y:195,base:P,amp:.9,ph:1.5}],lights:[]},
