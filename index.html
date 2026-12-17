@@ -60,3 +60,8 @@ function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),
 document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==='win'){if(lv===0)begin(1);else{base=0;begin(0);}}else begin(lv);};
 document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(e.key==='r'&&st!=='title')begin(lv);});
+addEventListener('keyup',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=0;});
+function upd(dt){
+ if(st!=='play')return;
+ clock+=dt;t-=dt;if(msgT>0)msgT-=dt;
+ const L=LV[lv],sn=k.Shift,sp=sn?70:125;
